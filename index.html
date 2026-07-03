@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subtitle Cover</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="cover" class="mode-black">
+      <div id="lockDot"></div>
+    </div>
+    <div id="helpOverlay" class="help-overlay" aria-hidden="true">
+      <div class="help-lines">
+        <div>Drag → Move</div>
+        <div>Edge → Resize</div>
+        <div>Option + Click → Lock</div>
+        <div>Cmd + Shift + C → Show/Hide</div>
+        <div>Right Click → Settings</div>
+      </div>
+    </div>
+
+    <script>
+      const EDGE_SIZE = 9;
+      const cover = document.getElementById('cover');
+      const lockDot = document.getElementById('lockDot');
+      const helpOverlay = document.getElementById('helpOverlay');
+
+      let state = { mode: 'black', locked: false };
+      let interaction = null;
+      let lastPoint = null;
+      let helpTimer = null;
+
+      function hitTest(event) {
+        if (state.locked) return '';
+
+        const north = event.clientY <= EDGE_SIZE;
+        const south = event.clientY >= window.innerHeight - EDGE_SIZE;
+        const west = event.clientX <= EDGE_SIZE;
+        const east = event.clientX >= window.innerWidth - EDGE_SIZE;
+
+        if (north && west) return 'nw';
+        if (north && east) return 'ne';
+        if (south && west) return 'sw';
+        if (south && east) return 'se';
+        if (north) return 'n';
+        if (south) return 's';
+        if (west) return 'w';
+        if (east) return 'e';
+        return '';
+      }
+
+      function cursorForEdge(edge) {
+        const cursors = {
+          n: 'ns-resize',
+          s: 'ns-resize',
+          e: 'ew-resize',
+          w: 'ew-resize',
+          ne: 'nesw-resize',
+          sw: 'nesw-resize',
+          nw: 'nwse-resize',
+          se: 'nwse-resize'
+        };
+
+        return cursors[edge] || (state.locked ? 'default' : 'move');
+      }
+
+      function applyState(nextState) {
+        state = { ...state, ...nextState };
+
+        cover.classList.remove('mode-black', 'mode-white', 'mode-blur');
+        cover.classList.add(`mode-${state.mode}`);
+        cover.classList.toggle('is-locked', state.locked);
+        lockDot.classList.toggle('is-visible', state.locked);
+      }
+
+      function hideHelp() {
+        helpOverlay.classList.remove('is-visible');
+        helpOverlay.setAttribute('aria-hidden', 'true');
+      }
+
+      function showHelp() {
+        window.clearTimeout(helpTimer);
+        helpOverlay.classList.add('is-visible');
+        helpOverlay.setAttribute('aria-hidden', 'false');
+        helpTimer = window.setTimeout(hideHelp, 2000);
+      }
+
+      window.subtitleCover.getState().then(applyState);
+      window.subtitleCover.onStateChanged(applyState);
+      window.subtitleCover.onShowHelp(showHelp);
+
+      if (window.localStorage.getItem('subtitle-cover-first-launch') !== 'false') {
+        window.localStorage.setItem('subtitle-cover-first-launch', 'false');
+        window.setTimeout(showHelp, 250);
+      }
+
+      helpOverlay.addEventListener('click', hideHelp);
+
+      window.addEventListener('contextmenu', (event) => {
+        event.preventDefault();
+        window.subtitleCover.showColorMenu();
+      });
+
+      window.addEventListener('mousedown', (event) => {
+        if (event.button !== 0) return;
+
+        if (event.altKey) {
+          window.subtitleCover.toggleLock();
+          return;
+        }
+
+        if (state.locked) return;
+
+        const edge = hitTest(event);
+        interaction = edge ? 'resize' : 'move';
+        lastPoint = { x: event.screenX, y: event.screenY, edge };
+        cover.classList.add('is-active');
+      });
+
+      window.addEventListener('mouseup', () => {
+        interaction = null;
+        lastPoint = null;
+        cover.classList.remove('is-active');
+      });
+
+      window.addEventListener('mousemove', (event) => {
+        if (!interaction && !state.locked) {
+          cover.style.cursor = cursorForEdge(hitTest(event));
+          return;
+        }
+
+        if (!interaction || !lastPoint || state.locked) return;
+
+        const dx = event.screenX - lastPoint.x;
+        const dy = event.screenY - lastPoint.y;
+        lastPoint.x = event.screenX;
+        lastPoint.y = event.screenY;
+
+        if (interaction === 'resize') {
+          window.subtitleCover.resizeWindow({ edge: lastPoint.edge, dx, dy });
+        } else {
+          window.subtitleCover.moveWindow({ dx, dy });
+        }
+      });
+    </script>
+  </body>
+</html>

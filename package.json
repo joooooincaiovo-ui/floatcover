@@ -1,0 +1,30 @@
+{
+  "name": "floatcover",
+  "version": "1.0.3",
+  "description": "A minimal floating cover bar for subtitles and focus.",
+  "main": "main.js",
+  "scripts": {
+    "start": "env -u ELECTRON_RUN_AS_NODE electron .",
+    "clean": "rm -rf dist",
+    "version:patch": "npm version patch --no-git-tag-version",
+    "build": "npm run version:patch && electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^42.5.1",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.join.floatcover",
+    "productName": "FloatCover",
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "icon": "assets/icon.icns",
+      "target": [
+        "dmg"
+      ]
+    }
+  }
+}

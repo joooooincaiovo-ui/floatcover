@@ -1,0 +1,77 @@
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+#cover {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0.86;
+  border-radius: 10px;
+  cursor: move;
+}
+
+#cover.mode-black {
+  background: #000;
+}
+
+#cover.mode-white {
+  background: #fff;
+}
+
+#cover.mode-blur {
+  background: transparent;
+}
+
+#cover.is-active {
+  box-shadow: inset 0 0 0 1px rgba(74, 144, 226, 0.5);
+}
+
+#cover.is-locked {
+  cursor: default;
+}
+
+#lockDot {
+  position: absolute;
+  top: 7px;
+  left: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #34c759;
+  opacity: 0;
+}
+
+#lockDot.is-visible {
+  opacity: 1;
+}
+
+.help-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  color: #fff;
+  font: 13px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.help-overlay.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.help-lines {
+  white-space: nowrap;
+}
