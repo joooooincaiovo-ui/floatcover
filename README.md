@@ -23,6 +23,16 @@ A minimal floating cover bar for subtitles and focus.
 
 Download dmg from GitHub Releases.
 
+### macOS Security Notice
+
+FloatCover is currently unsigned and not notarized by Apple.
+
+If macOS says the app is damaged or cannot be opened, move FloatCover to Applications first, then run:
+
+```bash
+xattr -cr "/Applications/FloatCover.app"
+```
+
 ## Development
 
 ```bash

@@ -55,11 +55,15 @@ body {
   position: fixed;
   inset: 0;
   z-index: 10;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   place-items: center;
-  padding: 14px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
   color: #fff;
-  font: 13px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: 11px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   text-align: center;
   background: rgba(0, 0, 0, 0.72);
   opacity: 0;
@@ -73,5 +77,20 @@ body {
 }
 
 .help-lines {
-  white-space: nowrap;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  max-width: 100%;
+}
+
+.help-confirm {
+  height: 20px;
+  min-width: 38px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 999px;
+  color: #fff;
+  font: inherit;
+  background: rgba(255, 255, 255, 0.14);
 }

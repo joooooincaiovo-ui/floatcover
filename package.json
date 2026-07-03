@@ -1,6 +1,6 @@
 {
   "name": "floatcover",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "A minimal floating cover bar for subtitles and focus.",
   "main": "main.js",
   "scripts": {

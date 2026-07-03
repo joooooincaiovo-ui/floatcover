@@ -12,12 +12,13 @@
     </div>
     <div id="helpOverlay" class="help-overlay" aria-hidden="true">
       <div class="help-lines">
-        <div>Drag → Move</div>
-        <div>Edge → Resize</div>
-        <div>Option + Click → Lock</div>
-        <div>Cmd + Shift + C → Show/Hide</div>
-        <div>Right Click → Settings</div>
+        <span>Drag → Move</span>
+        <span>Edge → Resize</span>
+        <span>Option + Click → Lock</span>
+        <span>Cmd + Shift + C → Show/Hide</span>
+        <span>Right Click → Settings</span>
       </div>
+      <button id="helpConfirm" class="help-confirm" type="button">OK</button>
     </div>
 
     <script>
@@ -25,11 +26,11 @@
       const cover = document.getElementById('cover');
       const lockDot = document.getElementById('lockDot');
       const helpOverlay = document.getElementById('helpOverlay');
+      const helpConfirm = document.getElementById('helpConfirm');
 
       let state = { mode: 'black', locked: false };
       let interaction = null;
       let lastPoint = null;
-      let helpTimer = null;
 
       function hitTest(event) {
         if (state.locked) return '';
@@ -80,10 +81,8 @@
       }
 
       function showHelp() {
-        window.clearTimeout(helpTimer);
         helpOverlay.classList.add('is-visible');
         helpOverlay.setAttribute('aria-hidden', 'false');
-        helpTimer = window.setTimeout(hideHelp, 2000);
       }
 
       window.subtitleCover.getState().then(applyState);
@@ -96,6 +95,7 @@
       }
 
       helpOverlay.addEventListener('click', hideHelp);
+      helpConfirm.addEventListener('click', hideHelp);
 
       window.addEventListener('contextmenu', (event) => {
         event.preventDefault();
